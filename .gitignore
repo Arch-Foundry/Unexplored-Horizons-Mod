@@ -1,0 +1,31 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Gradle caching and build outputs
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE specific cache files (IntelliJ, Eclipse, VSCode)
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+.run/
+.classpath
+.project
+.settings/
+.vscode/
+# mpeltonen/sbt-idea plugin
+.idea_modules/
+
+# Minecraft Modding run directories (Do not upload these!)
+run/
+logs/
+crash-reports/
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+
