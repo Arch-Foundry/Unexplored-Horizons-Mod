@@ -1,18 +1,16 @@
 package net.archfoundry.unexplored_horizons
 
 import net.archfoundry.unexplored_horizons.block.ModBlocks
-import net.minecraft.client.Minecraft
+import net.neoforged.api.distmarker.Dist
+import net.neoforged.bus.api.IEventBus
 import net.neoforged.bus.api.SubscribeEvent
-import net.neoforged.fml.common.EventBusSubscriber
 import net.neoforged.fml.common.Mod
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent
 import net.neoforged.fml.event.lifecycle.FMLDedicatedServerSetupEvent
+import net.neoforged.fml.loading.FMLEnvironment
 import org.apache.logging.log4j.Level
 import org.apache.logging.log4j.LogManager
-import org.apache.logging.log4j.Logger
-import thedarkcolour.kotlinforforge.neoforge.forge.MOD_BUS
-import thedarkcolour.kotlinforforge.neoforge.forge.runForDist
 
 /**
  * Main mod class.
@@ -20,28 +18,25 @@ import thedarkcolour.kotlinforforge.neoforge.forge.runForDist
  * An example for blocks is in the `blocks` package of this mod.
  */
 @Mod(Unexplored_Horizons.ID)
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD)
-object Unexplored_Horizons {
-    const val ID = "unexplored_horizons"
+class Unexplored_Horizons(modEventBus: IEventBus) {
 
-    // the logger for our mod
-    val LOGGER: Logger = LogManager.getLogger(ID)
+    // Constants and the Logger go inside a companion object so they remain static
+    companion object {
+        const val ID = "unexplored_horizons"
+        val LOGGER = LogManager.getLogger(ID)
+    }
 
     init {
-        LOGGER.log(Level.INFO, "Hello world!")
+        LOGGER.log(Level.INFO, "Unexplored Horizons is initializing!")
 
         // Register the KDeferredRegister to the mod-specific event bus
-        ModBlocks.REGISTRY.register(MOD_BUS)
+        ModBlocks.REGISTRY.register(modEventBus)
 
-        val obj = runForDist(clientTarget = {
-            MOD_BUS.addListener(::onClientSetup)
-            Minecraft.getInstance()
-        }, serverTarget = {
-            MOD_BUS.addListener(::onServerSetup)
-            "test"
-        })
-
-        println(obj)
+        if (FMLEnvironment.getDist() == Dist.CLIENT) {
+            modEventBus.addListener(::onClientSetup)
+        } else {
+            modEventBus.addListener(::onServerSetup)
+        }
     }
 
     /**

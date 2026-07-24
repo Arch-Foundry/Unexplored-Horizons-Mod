@@ -37,8 +37,9 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-kotlin.jvmToolchain(25)
+kotlin {
+    jvmToolchain(25)
+}
 
 neoForge {
     // Specify the version of NeoForge to use.
@@ -119,7 +120,9 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     implementation "thedarkcolour:kotlinforforge-neoforge:${kff_version}"
-    implementation "maven.modrinth:kubejs:${kubejs_version}"
+
+    // implementation "maven.modrinth:sk9knFPE:${rhino_version}"
+    // implementation "maven.modrinth:kubejs:${kubejs_version}"
 
     // load the Immersive Portals fork form the libs folder, this is a temporary solution until it is published to a maven repository
     implementation files('libs/seamlessportals-neoforge-1.0.0.jar')
@@ -192,4 +195,8 @@ idea {
         downloadSources = true
         downloadJavadoc = true
     }
+}
+
+tasks.withType(Copy).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
 }

@@ -1,0 +1,36 @@
+
+# 1. Mod Loader Configuration
+modLoader="kotlinforforge"
+loaderVersion="[5.0,)"
+license="All Rights Reserved"
+issueTrackerURL="https://github.com/YOUR_USERNAME/Unexplored-Horizons/issues"
+
+# 2. Core Mod Information
+[[mods]]
+modId="unexplored_horizons"
+version="${file.jarVersion}"
+displayName="Unexplored Horizons"
+authors="Your Name"
+description="Generates custom structures utilizing seamless see-through portals."
+
+[[dependencies.unexplored_horizons]]
+modId="minecraft"
+mandatory=true
+versionRange="[26.2,27.0)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.unexplored_horizons]]
+modId="neoforge"
+mandatory=true
+versionRange="[26.2,)"
+ordering="NONE"
+side="BOTH"
+
+# Notice the loader version is updated to the 6.0 branch
+[[dependencies.unexplored_horizons]]
+modId="kotlinforforge"
+mandatory=true
+versionRange="[6.0,)"
+ordering="NONE"
+side="BOTH"
